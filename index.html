@@ -24,6 +24,13 @@
   .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #5eead4; font-weight: 700; }
   h1 { margin: 4px 0 6px; font-size: 24px; font-weight: 800; }
   .sub { color: #cbd5e1; font-size: 13.5px; margin: 0; }
+  .top-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pill-link {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: #5eead4;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(94, 234, 212, 0.35);
+    padding: 4px 10px; border-radius: 999px; text-decoration: none;
+  }
+  .pill-link:hover { background: rgba(20, 184, 166, 0.18); border-color: #5eead4; }
   .tabs {
     max-width: 1220px; margin: 14px auto 0; padding: 0 20px;
     display: flex; gap: 8px; flex-wrap: wrap;
@@ -91,6 +98,10 @@
       <div class="eyebrow">Pan-Pediatric 3D-PM1 Open Clinical Research Tool · 28 Genes · 3 Organ Systems</div>
       <h1>3D-PM1 Pediatric Variant Explorer &amp; ClinGen Evidence Card Generator</h1>
       <p class="sub">Interactive lookup across 1,763 prioritized pediatric VUS (out of 18,371 total VUS across 28,309 missense variants), zero-shot cross-paralog transfer, wet-lab GoF/LoF 3D separation, and Cryo-EM quaternary interfaces.</p>
+      <div class="top-links">
+        <a class="pill-link" href="https://doi.org/10.5281/zenodo.25804056" target="_blank" rel="noopener">Zenodo DOI: 10.5281/zenodo.25804056</a>
+        <a class="pill-link" href="https://github.com/hapybeing/3d-pm1-pediatric-atlas" target="_blank" rel="noopener">GitHub Repo &amp; Audit Suite</a>
+      </div>
     </div>
   </div>
 
@@ -304,6 +315,12 @@ document.getElementById('paralogBody').innerHTML = PARALOGS.map(p => `
       const [dc, dis] = GENE_META[g] || ['', ''];
       const safeAa = aa || '';
       return { g, dc, dis, aa: safeAa.startsWith('p.') ? safeAa : 'p.' + safeAa, rcv: rcv ? (rcv.startsWith('RCV') ? rcv : 'RCV' + rcv) : '', t, pl: num(pl), lr: num(lr) ?? 0, s3: num(s3), np: +np, nb: +nb, dp: num(dp), am: num(am), rv: num(rv), es: num(es), af: af || 'Absent' };
+    });
+    const tierRank = t => t === '1A' ? 0 : (t === '1B' ? 1 : 2);
+    DATA.sort((a, b) => {
+      const td = tierRank(a.t) - tierRank(b.t);
+      if (td !== 0) return td;
+      return a.t === 'CB' ? (a.lr - b.lr) : (b.lr - a.lr);
     });
     filtered = DATA;
     renderTable();
