@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use 3D-PM1 or the Pan-Pediatric VUS Prioritization Atlas, please cite this repository."
+title: "3D-PM1: Calibrated Long-Range 3D Spatial Hotspots for Pan-Pediatric Variant Interpretation"
+authors:
+  - alias: "hapybeing"
+    affiliation: "Independent Researcher"
+date-released: 2026-12-30
+url: "https://github.com/hapybeing/3d-pm1-pediatric-atlas"
+license: MIT

@@ -1,0 +1,9 @@
+family,target_gene,source_paralogs,n_mapped_src_plp,target_plp,target_blb,zeroshot_auc,p_value,zeroshot_hotspot_lr
+Voltage-Gated Sodium Channels,SCN1A,SCN2A+SCN8A+SCN5A,755,1021,59,0.751,8.435335870184021e-11,4.02
+Voltage-Gated Sodium Channels,SCN2A,SCN1A+SCN8A+SCN5A,1332,409,29,0.7224,6.224346647196352e-05,2.24
+Voltage-Gated Sodium Channels,SCN8A,SCN1A+SCN2A+SCN5A,1376,278,32,0.7656,8.647232722692584e-07,2.57
+Voltage-Gated Sodium Channels,SCN5A,SCN1A+SCN2A+SCN8A,1412,118,23,0.8445,1.8028203671887194e-07,4.01
+Voltage-Gated Potassium Channels,KCNQ2,KCNQ1,112,392,25,0.8118,1.5292095878975912e-07,10.43
+Voltage-Gated Potassium Channels,KCNQ1,KCNQ2,169,232,8,0.7489,0.016707016163188,3.62
+NMDA Glutamate Receptors,GRIN2A,GRIN2B,141,113,180,0.9144,8.821652882854698e-39,60.02
+NMDA Glutamate Receptors,GRIN2B,GRIN2A,100,157,141,0.9273,1.5750048932112707e-40,198.62
