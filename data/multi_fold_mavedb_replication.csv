@@ -1,5 +1,6 @@
 gene,fold,mavedb_urn,assay,n_assayed,spearman_lr3d,p_lr3d,spearman_3d,p_3d
-KCNQ2,Voltage-gated K+ channel (Neuro/DEE),urn:mavedb:00000664-a-1,Automated patch-clamp K+ current (+40 mV),301,-0.316,2.17e-08,-0.326,7.2e-09
-PTEN,Lipid phosphatase (Pediatric PHTS / autism),urn:mavedb:00000102-0-1,PTEN VAMP-seq Combined,5083,-0.267,1.0070352489524557e-83,-0.253,4.740865884496776e-75
-PTEN,Lipid phosphatase (Pediatric PHTS / autism),urn:mavedb:00000054-a-1,PTEN lipid phosphatase scores,7260,-0.264,1.17e-115,-0.254,2.51e-107
-TP53,Transcription factor (Li-Fraumeni pediatric cancer),urn:mavedb:00000068-0-1,Combined score using three assays of TP53 activity,7448,0.569,0.0,0.5489,0.0
+KCNQ2,Voltage-gated K+ channel (Neuro/DEE),urn:mavedb:00000664-a-1,Automated patch-clamp K+ current (+40 mV),301,-0.316,2.17e-08,-0.326,7.20e-09
+PTEN,Lipid phosphatase (Pediatric PHTS / autism),urn:mavedb:00000054-a-1,Lipid phosphatase activity DMS,7260,-0.264,1.17e-115,-0.254,1.0e-106
+PTEN,Lipid phosphatase (Cellular abundance),urn:mavedb:00000102-0-1,PTEN VAMP-seq Combined,5083,-0.267,1.01e-83,-0.253,4.74e-75
+TP53,Transcription factor (Li-Fraumeni pediatric cancer),urn:mavedb:00000068-0-1,Combined score using three assays of TP53 activity that assess loss of func,7448,0.569,0.0,0.5489,0.0
+SCN5A,Cardiac Na+ channel (Brugada / LQT3),urn:mavedb:00001233-a-1,Scores from automatic patch clamping assay of SCN5A variants in HEK293T cells,32,-0.2856,0.1130,-0.0547,0.7663

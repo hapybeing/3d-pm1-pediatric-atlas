@@ -1,0 +1,40 @@
+{
+  "bootstrap_95ci": {
+    "Pan-Pediatric 28 Genes (LR-3D)": {
+      "auc": 0.8078,
+      "ci95_lo": 0.7962,
+      "ci95_hi": 0.8205,
+      "n": 6269
+    },
+    "Neuro/DEE 10 Genes (LR-3D)": {
+      "auc": 0.8658,
+      "ci95_lo": 0.8521,
+      "ci95_hi": 0.8789,
+      "n": 3315
+    },
+    "Cardiac/Arrhythmia 9 Genes (LR-3D)": {
+      "auc": 0.7048,
+      "ci95_lo": 0.6708,
+      "ci95_hi": 0.7376,
+      "n": 1295
+    },
+    "Metabolic/Lysosomal 9 Genes (LR-3D)": {
+      "auc": 0.7463,
+      "ci95_lo": 0.7093,
+      "ci95_hi": 0.7838,
+      "n": 1659
+    }
+  },
+  "scn5a_mavedb": [
+    {
+      "urn": "urn:mavedb:00001233-a-1",
+      "title": "Scores from automatic patch clamping assay of SCN5A variants in HEK293T cells",
+      "n": 32,
+      "rho_lr3d": -0.2856,
+      "p_lr3d": 0.11301527414007334,
+      "rho_3d": -0.0547,
+      "p_3d": 0.7663425644921094
+    }
+  ],
+  "assertions_passed": 7
+}

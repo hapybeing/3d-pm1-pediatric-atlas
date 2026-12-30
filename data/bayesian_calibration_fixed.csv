@@ -1,0 +1,13 @@
+feature,bin,n_plp,n_blb,lr,ci_lo,ci_hi,tier
+lr3d_lor,Cold-Spot Strong (LOR <= -0.80),9,1,1.5,0.268,8.391,Indeterminate
+lr3d_lor,Cold-Spot Mild (-0.80 < LOR <= -0.35),52,27,0.452,0.285,0.717,Supporting Benign
+lr3d_lor,Neutral / Uncovered (-0.35 < LOR < 0.35),760,564,0.319,0.286,0.356,Supporting Benign
+lr3d_lor,Hotspot Mild (0.35 <= LOR < 0.80),703,30,5.461,3.801,7.847,PM1_Moderate
+lr3d_lor,Hotspot High (0.80 <= LOR < 1.30),726,9,18.106,9.547,34.34,PM1_Moderate
+lr3d_lor,Hotspot Strong (LOR >= 1.30),431,3,29.19,10.195,83.573,PM1_Strong
+s3d_lor,Cold-Spot Strong (LOR <= -0.80),48,30,0.376,0.239,0.592,Supporting Benign
+s3d_lor,Cold-Spot Mild (-0.80 < LOR <= -0.35),79,75,0.249,0.182,0.342,Supporting Benign
+s3d_lor,Neutral / Uncovered (-0.35 < LOR < 0.35),342,465,0.174,0.152,0.2,Moderate Benign
+s3d_lor,Hotspot Mild (0.35 <= LOR < 0.80),311,34,2.138,1.504,3.039,PM1_Supporting
+s3d_lor,Hotspot High (0.80 <= LOR < 1.30),588,14,9.609,5.707,16.18,PM1_Moderate
+s3d_lor,Hotspot Strong (LOR >= 1.30),1313,16,18.848,11.598,30.629,PM1_Strong

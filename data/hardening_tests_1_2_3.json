@@ -1,0 +1,43 @@
+{
+  "test1_burial_domain_confounding": {
+    "complete_case_n": 2923,
+    "lrt_full3d_over_ext_base": {
+      "chi2": 38.53,
+      "p": 5.399332678659619e-10
+    },
+    "lrt_lr3d_over_ext_base": {
+      "chi2": 26.53,
+      "p": 2.590544358901094e-07
+    },
+    "lrt_lr3d_over_ext_base_and_1d": {
+      "chi2": 14.51,
+      "p": 0.000139492204095204,
+      "or": 2.067,
+      "z": 3.75
+    }
+  },
+  "test2a_review_stars_ge2": {
+    "n": 315,
+    "n_plp": 252,
+    "n_blb": 63,
+    "auc_lr3d": 0.8638,
+    "p_lr3d": 2.2915169999617996e-19,
+    "auc_3d": 0.8805,
+    "auc_am": 0.9921,
+    "orthogonality_lrt": 0.41,
+    "orthogonality_p": 0.5222278325984471
+  },
+  "test2b_temporal_holdout_2023plus": {
+    "train_n": 1952,
+    "test_n": 1288,
+    "test_plp": 932,
+    "test_blb": 356,
+    "auc_lr3d": 0.8431,
+    "p_lr3d": 5.3563251182570195e-84,
+    "auc_3d": 0.8686,
+    "hotspot_080_p": 240,
+    "hotspot_080_b": 5,
+    "hotspot_080_lr": 16.73
+  },
+  "test3_logo_median_heldout_lr": 14.55
+}

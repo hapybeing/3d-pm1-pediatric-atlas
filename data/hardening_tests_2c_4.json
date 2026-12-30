@@ -1,0 +1,17 @@
+{
+  "test2c_gnomad_controls": {
+    "n_plp": 2681,
+    "n_gnomad_ctrl": 193,
+    "auc_lr3d": 0.8717,
+    "p_lr3d": 3.692458155408378e-67,
+    "auc_3d": 0.8904,
+    "p_3d": 1.3373573331354596e-73,
+    "hotspot_080_p": 1117,
+    "hotspot_080_gnomad": 4,
+    "hotspot_080_lr": 17.96
+  },
+  "test4_mavedb_wetlab": {
+    "found_genes": [],
+    "kcnq2_validation": null
+  }
+}

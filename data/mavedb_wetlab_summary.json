@@ -1,0 +1,68 @@
+{
+  "genes_with_mavedb": [
+    "KCNQ2"
+  ],
+  "assay_correlations": [
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-1",
+      "title": "1. Current densities at +40 mV of 301 missense variants expressed in CHO cells a",
+      "n_mapped": 301,
+      "spearman_lr3d": -0.3157,
+      "p_lr3d": 2.1699217063823672e-08,
+      "spearman_3d": -0.3257,
+      "p_3d": 7.19916139639715e-09
+    },
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-3",
+      "title": "3. Current densities at -40 mV of 301 missense variants expressed in CHO cells a",
+      "n_mapped": 301,
+      "spearman_lr3d": -0.1871,
+      "p_lr3d": 0.0011052855775529227,
+      "spearman_3d": -0.2177,
+      "p_3d": 0.00014114078559057964
+    },
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-5",
+      "title": "5. V1/2 of 245 missense variants co-expressed with wild-type KCNQ2 in CHO cells",
+      "n_mapped": 245,
+      "spearman_lr3d": 0.0397,
+      "p_lr3d": 0.5360129415144463,
+      "spearman_3d": 0.1309,
+      "p_3d": 0.04068033543020552
+    },
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-4",
+      "title": "4. Current densities at +40 mV of 301 missense variants co-expressed with wild-t",
+      "n_mapped": 301,
+      "spearman_lr3d": -0.2507,
+      "p_lr3d": 1.0743345633585158e-05,
+      "spearman_3d": -0.2701,
+      "p_3d": 1.986161776410325e-06
+    },
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-6",
+      "title": "6. Current densities at -40 mV of 301 missense variants co-expressed with wild-t",
+      "n_mapped": 301,
+      "spearman_lr3d": -0.2154,
+      "p_lr3d": 0.00016571558026646512,
+      "spearman_3d": -0.2914,
+      "p_3d": 2.643649387986881e-07
+    },
+    {
+      "gene": "KCNQ2",
+      "urn": "urn:mavedb:00000664-a-2",
+      "title": "2. V1/2 of 118 missense variants expressed in CHO cells alone",
+      "n_mapped": 118,
+      "spearman_lr3d": 0.1951,
+      "p_lr3d": 0.034290250911847765,
+      "spearman_3d": 0.3782,
+      "p_3d": 2.4107972002449908e-05
+    }
+  ],
+  "n_vus_rows_matched": 95
+}

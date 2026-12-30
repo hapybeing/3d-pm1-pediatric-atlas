@@ -1,0 +1,225 @@
+{
+  "upgrade_a_pan_pediatric": {
+    "n_genes": 28,
+    "n_total_missense": 28309,
+    "n_labeled": 6269,
+    "n_vus": 18371,
+    "class_stats": {
+      "ALL_28_GENES": {
+        "n_plp": 5403,
+        "n_blb": 866,
+        "auc_1d": 0.8598,
+        "auc_3d": 0.8406,
+        "auc_lr3d": 0.8078,
+        "p_lr3d": 4.497889584621692e-189,
+        "auc_am": 0.936,
+        "strong_hot_p": 895,
+        "strong_hot_b": 5,
+        "strong_hot_lr": 26.12,
+        "tier": "PM1_Strong"
+      },
+      "Cardiac/Arrhythmia": {
+        "n_plp": 1183,
+        "n_blb": 112,
+        "auc_1d": 0.8153,
+        "auc_3d": 0.8127,
+        "auc_lr3d": 0.7048,
+        "p_lr3d": 5.142990891229709e-14,
+        "auc_am": 0.9623,
+        "strong_hot_p": 59,
+        "strong_hot_b": 0,
+        "strong_hot_lr": 11.36,
+        "tier": "PM1_Moderate"
+      },
+      "Metabolic/Lysosomal": {
+        "n_plp": 1539,
+        "n_blb": 120,
+        "auc_1d": 0.7479,
+        "auc_3d": 0.7364,
+        "auc_lr3d": 0.7463,
+        "p_lr3d": 2.1782541240019225e-19,
+        "auc_am": 0.9392,
+        "strong_hot_p": 405,
+        "strong_hot_b": 2,
+        "strong_hot_lr": 12.74,
+        "tier": "PM1_Moderate"
+      },
+      "Neuro/DEE": {
+        "n_plp": 2681,
+        "n_blb": 634,
+        "auc_1d": 0.9023,
+        "auc_3d": 0.8888,
+        "auc_lr3d": 0.8658,
+        "p_lr3d": 2.9561828437657487e-183,
+        "auc_am": 0.9572,
+        "strong_hot_p": 431,
+        "strong_hot_b": 3,
+        "strong_hot_lr": 29.19,
+        "tier": "PM1_Strong"
+      }
+    },
+    "orthogonality": {
+      "n": 5740,
+      "lrt": 13.1,
+      "p": 0.00029583101016492514,
+      "or": 1.567,
+      "z": 3.62
+    },
+    "vus_tier_counts": {
+      "Indeterminate": 16008,
+      "Tier 1B: Full-3D Hotspot": 965,
+      "Tier 1A: Cryptic LR-3D Hotspot": 747,
+      "Tier 2: LR-3D Hotspot": 600,
+      "Cold-Spot Benign Candidate": 51
+    }
+  },
+  "upgrade_b_zeroshot_paralog": [
+    {
+      "family": "Voltage-Gated Sodium Channels",
+      "target_gene": "SCN1A",
+      "source_paralogs": "SCN2A+SCN8A+SCN5A",
+      "n_mapped_src_plp": 755,
+      "target_plp": 1021,
+      "target_blb": 59,
+      "zeroshot_auc": 0.751,
+      "p_value": 8.435335870184021e-11,
+      "zeroshot_hotspot_lr": 4.02
+    },
+    {
+      "family": "Voltage-Gated Sodium Channels",
+      "target_gene": "SCN2A",
+      "source_paralogs": "SCN1A+SCN8A+SCN5A",
+      "n_mapped_src_plp": 1332,
+      "target_plp": 409,
+      "target_blb": 29,
+      "zeroshot_auc": 0.7224,
+      "p_value": 6.224346647196352e-05,
+      "zeroshot_hotspot_lr": 2.24
+    },
+    {
+      "family": "Voltage-Gated Sodium Channels",
+      "target_gene": "SCN8A",
+      "source_paralogs": "SCN1A+SCN2A+SCN5A",
+      "n_mapped_src_plp": 1376,
+      "target_plp": 278,
+      "target_blb": 32,
+      "zeroshot_auc": 0.7656,
+      "p_value": 8.647232722692584e-07,
+      "zeroshot_hotspot_lr": 2.57
+    },
+    {
+      "family": "Voltage-Gated Sodium Channels",
+      "target_gene": "SCN5A",
+      "source_paralogs": "SCN1A+SCN2A+SCN8A",
+      "n_mapped_src_plp": 1412,
+      "target_plp": 118,
+      "target_blb": 23,
+      "zeroshot_auc": 0.8445,
+      "p_value": 1.8028203671887194e-07,
+      "zeroshot_hotspot_lr": 4.01
+    },
+    {
+      "family": "Voltage-Gated Potassium Channels",
+      "target_gene": "KCNQ2",
+      "source_paralogs": "KCNQ1",
+      "n_mapped_src_plp": 112,
+      "target_plp": 392,
+      "target_blb": 25,
+      "zeroshot_auc": 0.8118,
+      "p_value": 1.5292095878975912e-07,
+      "zeroshot_hotspot_lr": 10.43
+    },
+    {
+      "family": "Voltage-Gated Potassium Channels",
+      "target_gene": "KCNQ1",
+      "source_paralogs": "KCNQ2",
+      "n_mapped_src_plp": 169,
+      "target_plp": 232,
+      "target_blb": 8,
+      "zeroshot_auc": 0.7489,
+      "p_value": 0.016707016163188,
+      "zeroshot_hotspot_lr": 3.62
+    },
+    {
+      "family": "NMDA Glutamate Receptors",
+      "target_gene": "GRIN2A",
+      "source_paralogs": "GRIN2B",
+      "n_mapped_src_plp": 141,
+      "target_plp": 113,
+      "target_blb": 180,
+      "zeroshot_auc": 0.9144,
+      "p_value": 8.821652882854698e-39,
+      "zeroshot_hotspot_lr": 60.02
+    },
+    {
+      "family": "NMDA Glutamate Receptors",
+      "target_gene": "GRIN2B",
+      "source_paralogs": "GRIN2A",
+      "n_mapped_src_plp": 100,
+      "target_plp": 157,
+      "target_blb": 141,
+      "zeroshot_auc": 0.9273,
+      "p_value": 1.5750048932112707e-40,
+      "zeroshot_hotspot_lr": 198.62
+    }
+  ],
+  "upgrade_c_gof_lof_3d": {
+    "gene": "KCNQ2",
+    "n_gof": 41,
+    "n_lof": 170,
+    "loo_3d_auc": 0.8123,
+    "loo_3d_p": 5.531480640342956e-10,
+    "loo_lr3d_auc": 0.7562,
+    "loo_lr3d_p": 3.474789138866548e-07,
+    "gof_median_pos": 294.0,
+    "lof_median_pos": 278.5,
+    "gof_residues_sample": [
+      8,
+      9,
+      55,
+      79,
+      107,
+      144,
+      175,
+      178,
+      185,
+      188,
+      190,
+      195
+    ]
+  },
+  "upgrade_d_cryoem_quaternary": [
+    {
+      "gene": "KCNQ2",
+      "pdb_id": "7CR0",
+      "description": "Human KCNQ2 Cryo-EM Homotetramer",
+      "n_subunits": 4,
+      "n_resolved_res": 251,
+      "n_interface_res": 117,
+      "plp_at_interface": 176,
+      "plp_non_interface": 97,
+      "blb_at_interface": 1,
+      "blb_non_interface": 0,
+      "interface_or": 0.0,
+      "fisher_p": 1.0,
+      "vus_with_trans_subunit_p_contacts": 39,
+      "vus_missed_by_monomer_lr3d": 24
+    },
+    {
+      "gene": "KCNQ1",
+      "pdb_id": "6UZZ",
+      "description": "Human KCNQ1 Cryo-EM Homotetramer",
+      "n_subunits": 4,
+      "n_resolved_res": 352,
+      "n_interface_res": 171,
+      "plp_at_interface": 127,
+      "plp_non_interface": 87,
+      "blb_at_interface": 0,
+      "blb_non_interface": 2,
+      "interface_or": "Inf",
+      "fisher_p": 0.1686477174849268,
+      "vus_with_trans_subunit_p_contacts": 95,
+      "vus_missed_by_monomer_lr3d": 73
+    }
+  ]
+}
