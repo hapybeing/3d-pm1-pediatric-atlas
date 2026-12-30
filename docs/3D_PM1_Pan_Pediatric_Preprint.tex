@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{13,118,110}
+\definecolor{slate}{RGB}{51,65,85}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Calibrated Long-Range 3D Spatial Hotspots (3D-PM1) for Pan-Pediatric Variant Interpretation},
+  pdfauthor={Independent Researcher}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{slate}\textit{3D-PM1: Calibrated Long-Range 3D Spatial Hotspots for Pediatric Rare Disease VUS}}
+\rhead{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\vspace{-12mm}\textbf{\Large Calibrated Long-Range 3D Spatial Hotspots (3D-PM1) Resolve Uncertain Variants Across 28 Pediatric Rare Disease Genes}}
+\author{Independent Researcher\\
+\small\color{slate}Computational Pediatric Genetics \& Structural Bioinformatics Preprint \quad|\quad December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Thousands of children with severe monogenic neurodevelopmental, cardiac, and metabolic disorders remain without an actionable genetic diagnosis because clinical sequencing yields a Variant of Uncertain Significance (VUS). Under ACMG/AMP guidelines, the mutational hotspot criterion (\textbf{PM1}) is still predominantly applied using 1D linear sequence windows, overlooking 3D spatial micro-pockets where sequence-distant residues converge around ion-channel pores, catalytic clefts, or structural cores. Here we present \textbf{3D-PM1}, a strictly leave-one-residue-out, zero-drift gene-prior Empirical Bayes framework mapping 28,309 sequence-verified ClinVar missense variants (5,403 P/LP, 866 B/LB, 18,371 VUS) across 28 pediatric rare disease genes spanning three organ systems onto AlphaFold 3D structures and experimental human Cryo-EM homotetramers. Pure long-range 3D contacts ($|i-j|\ge 15$ residues in sequence, $\le 12\,\text{\AA}$ in 3D space) achieve pooled AUC $= 0.8078$ (95\% bootstrap CI $0.7962\text{--}0.8205$, $p = 4.5\times 10^{-189}$) across all 28 genes and AUC $= 0.8658$ (95\% CI $0.8521\text{--}0.8789$) in the 10-gene pediatric epilepsy/DEE cohort, reaching ClinGen Tavtigian \textbf{PM1\_Strong} calibration ($\text{LR}+ = 26.12\times$ pan-pediatric; $29.19\times$ DEE). Long-range 3D signal remains independently significant strictly above AlphaMissense, ESM1b, REVEL, CADD, pLDDT, 3D burial depth, UniProt domains, 1D-local hotspots, and gene fixed effects ($p = 1.39\times 10^{-4}$ DEE; $p = 2.96\times 10^{-4}$ pan-pediatric), survives strict 2023--2026 temporal holdout (AUC $= 0.8431$, $\text{LR}+ = 16.73\times$), independent gnomAD population controls (AUC $= 0.8717$, $\text{LR}+ = 17.96\times$), and leave-one-gene-out calibration (median $\text{LR}+ = 14.55\times$). Against live MaveDB wet-lab functional assays spanning over 15,000 experimentally measured variants across three unrelated protein folds, 3D-PM1 strongly predicts human \textit{KCNQ2} potassium current loss ($\rho = -0.316$, $p = 2.17\times 10^{-8}$; hotspot median $4.9\%$ vs.\ $49.1\%$ wild-type current), \textit{PTEN} lipid phosphatase activity ($n=7,260$, $\rho = -0.264$, $p = 1.17\times 10^{-115}$) and VAMP-seq cellular abundance ($n=5,083$, $\rho = -0.267$, $p = 1.01\times 10^{-83}$), and \textit{TP53} tri-assay loss-of-function ($n=7,448$, $\rho = +0.569$, $p < 10^{-300}$), while separating Gain-of-Function from Loss-of-Function variants in \textit{KCNQ2} 3D space (LOO AUC $= 0.8123$, $p = 5.53\times 10^{-10}$). Finally, zero-shot cross-paralog 3D transfer predicts pathogenicity in 8/8 held-out genes using 0\% target-gene labels (up to AUC $= 0.9273$ in \textit{GRIN2B} and cross-organ brain-to-heart AUC $= 0.8445$ in \textit{SCN5A}), while Cryo-EM homotetramers rescue 97 trans-subunit VUS missed by monomers. We release all code, data, a 1,712-variant Tier-1 pediatric VUS atlas, and an interactive clinician evidence-card explorer at \url{https://github.com/hapybeing/3d-pm1-pediatric-atlas}.
+\end{abstract}
+
+\section{Clinical Motivation and the 1D Hotspot Blind Spot}
+Approximately 70\% of rare genetic diseases present in childhood, yet clinical exome and genome sequencing frequently leave families in diagnostic limbo with a Variant of Uncertain Significance (VUS). Under the ACMG/AMP sequence variant interpretation framework \cite{richards2015}, criterion \textbf{PM1} awards moderate pathogenic evidence to missense variants located in a mutational hotspot or critical functional domain lacking benign variation. In routine practice, PM1 is still largely operationalized as 1D linear sequence intervals or broad Pfam domains, which cannot capture tertiary-structure micro-pockets formed by residues distant in primary sequence.
+
+Simultaneously, modern deep-learning variant effect predictors (VEPs) such as AlphaMissense \cite{cheng2023}, ESM1b, and REVEL achieve high standalone discrimination, raising a decisive methodological question: \textit{does calibrated 3D spatial clustering of clinical variants provide statistically orthogonal, Bayesian-calibrated evidence beyond state-of-the-art VEPs, structural burial, and 1D windows—and does it reflect true wet-lab biophysical dysfunction across diverse protein folds rather than ClinVar ascertainment circularity?}
+
+\takeaway{Core Contributions}{%
+(1) A zero-drift gene-prior Empirical Bayes 3D-PM1 estimator eliminating empty-neighborhood base-rate leakage; (2) full ClinGen Tavtigian Bayesian calibration across 28 pediatric genes (28,309 missense, 18,371 VUS) spanning neurological, cardiac, and metabolic disorders; (3) five adversarial hardening audits plus multi-fold live MaveDB wet-lab replication across $>15,000$ assayed variants (\textit{KCNQ2}, \textit{PTEN}, \textit{TP53}); (4) zero-shot cross-paralog 3D transfer (8/8 genes with 0\% target labels); and (5) 3D Gain-of-Function vs.\ Loss-of-Function micro-pocket separation and Cryo-EM quaternary interface rescue.}
+
+\section{Methods}
+\subsection{Live Data Ingestion and Strict Canonical Mapping}
+We programmatically ingested all ClinVar variants (GRCh38) via MyVariant.info across 28 pediatric rare disease genes in three organ classes: \textbf{Neuro/DEE} (10 genes: \textit{STXBP1, SCN1A, SCN2A, SCN8A, KCNQ2, SYNGAP1, SLC6A1, CDKL5, GRIN2A, GRIN2B}), \textbf{Cardiac/Arrhythmia} (9 genes: \textit{SCN5A, KCNQ1, KCNH2, MYH7, MYBPC3, LMNA, TNNT2, TNNI3, CALM1}; \textit{RYR2} was excluded because AlphaFold DB lacks a single-chain PDB above 2,700 aa, and \textit{GLA} yielded 0 mapped missense), and \textbf{Metabolic/Lysosomal} (9 genes: \textit{GBA1, GAA, PAH, TPP1, IDUA, IDS, HEXA, ATP7B, OTC}). Every missense variant was retained only if its reference amino acid matched the canonical AlphaFold DB PDB residue at the exact sequence index, yielding \textbf{28,309 sequence-verified missense variants} (5,403 P/LP, 866 B/LB, 18,371 VUS, 2,946 conflicting, 723 other). Conflicting and uncertain annotations were strictly excluded from all calibration sets.
+
+\subsection{Zero-Drift Gene-Prior Empirical Bayes 3D-PM1 Estimator}
+For each protein with $N$ residues and $C_\alpha$ coordinates $\mathbf{x}_i \in \mathbb{R}^3$, let $d_{ij} = \|\mathbf{x}_i - \mathbf{x}_j\|_2$, sequence separation $s_{ij} = |i - j|$, and per-residue AlphaFold confidence weight $\omega_j = \text{clip}((\text{pLDDT}_j - 50)/40, 0, 1)$. To guarantee \textbf{zero self-leakage}, all variants at codon $i$ are strictly excluded ($W_{ii} = 0$). We compare three kernels:
+\begin{itemize}
+  \item \textbf{1D-Local baseline}: $W^{\text{1D}}_{ij} = \mathbb{I}(0 < s_{ij} \le 10)\exp(-s_{ij}^2 / 50)$.
+  \item \textbf{Full-3D sphere}: $W^{\text{3D}}_{ij} = \mathbb{I}(s_{ij} > 0 \land d_{ij} \le 12\,\text{\AA})\exp(-d_{ij}^2 / 72)\,\omega_j$.
+  \item \textbf{Pure Long-Range 3D (LR-3D)}: $W^{\text{LR}}_{ij} = \mathbb{I}(s_{ij} \ge 15 \land d_{ij} \le 12\,\text{\AA})\exp(-d_{ij}^2 / 72)\,\omega_j$.
+\end{itemize}
+Let $w^P_i = \sum_j W_{ij} P_j$ and $w^B_i = \sum_j W_{ij} B_j$ be the weighted pathogenic and benign neighbor counts, and let $p_0 = (\sum_j P_j + 1)/(\sum_j (P_j + B_j) + 2)$ be the gene's prior pathogenic fraction. A naive Laplace prior ($\alpha=\beta=0.5$) induces artificial negative drift on uncovered residues in high-$p_0$ genes (producing spurious pooled AUC $< 0.50$). We eliminate this bias via the exact \textbf{zero-drift gene-prior Empirical Bayes log-odds ratio} ($m = 2.0$):
+\begin{equation}
+  \text{LOR}_i = \ln\!\left(\frac{w^P_i + m p_0}{w^B_i + m(1 - p_0)} \Big/ \frac{p_0}{1 - p_0}\right),
+\end{equation}
+which satisfies $\text{LOR}_i \equiv 0$ ($\text{LR} = 1.0$) identically whenever a residue has no 3D neighbors ($w^P_i = w^B_i = 0$). Empirical likelihood ratios ($\text{LR}+$) were mapped onto ClinGen Tavtigian et al.\ \cite{tavtigian2018} ACMG/AMP strength tiers (prior $= 0.10$: Supporting $\ge 2.08$, Moderate $\ge 4.33$, Strong $\ge 18.70$; Benign Supporting $\le 0.48$). All headline AUCs report 1,000-resample stratified bootstrap 95\% confidence intervals.
+
+\section{Results}
+\subsection{Long-Range 3D Hotspots Achieve Strong Pan-Pediatric Discrimination and PM1\_Strong Calibration}
+Across the 10-gene pediatric DEE discovery cohort ($N=3,315$ labeled variants), pure long-range 3D contacts ($|i-j|\ge 15$) achieved zero-leakage pooled AUC $= 0.8658$ (95\% CI $0.8521\text{--}0.8789$, $p = 2.96\times 10^{-183}$), reaching statistical significance in \textbf{9 of 9 powered genes} and outperforming 1D linear windows in 5 genes (\textit{CDKL5, SCN1A, SCN8A, SLC6A1, STXBP1}; Figure~\ref{fig:gene_auc}). \textit{SYNGAP1} (6 P/LP, 13 B/LB, 21.1\% $\text{pLDDT}\ge 70$) is reported transparently as an underpowered null ($p = 0.147$).
+
+Scaling to all \textbf{28 pediatric genes} across three organ systems ($N=6,269$ labeled variants) confirmed broad generalization (Table~\ref{tab:pan_ped}): LR-3D achieved pooled AUC $= 0.8078$ (95\% CI $0.7962\text{--}0.8205$, $p = 4.5\times 10^{-189}$) and reached ClinGen \textbf{PM1\_Strong} ($\text{LR}+ = 26.12\times$ for $\text{LOR}\ge 1.30$; $29.19\times$ in Neuro/DEE, Figure~\ref{fig:cal}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Pan-Pediatric 3D-PM1 performance across 28 genes and 3 organ systems (zero-leakage LOO, 1,000-bootstrap 95\% CIs).}
+\label{tab:pan_ped}
+\small\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrl}
+\toprule
+\textbf{Cohort} & \textbf{P/LP} & \textbf{B/LB} & \textbf{VUS} & \textbf{LR-3D AUC} & \textbf{95\% Bootstrap CI} & \textbf{Strong LR+ ($\ge 1.30$)} & \textbf{ACMG Tier} \\
+\midrule
+Neuro/DEE (10 genes) & 2,681 & 634 & 6,076 & 0.8658 & [0.8521, 0.8789] & $29.19\times$ & PM1\_Strong \\
+Metabolic/Lysosomal (9) & 1,539 & 120 & 3,741 & 0.7463 & [0.7093, 0.7838] & $12.74\times$ & PM1\_Moderate \\
+Cardiac/Arrhythmia (9) & 1,183 & 112 & 8,554 & 0.7048 & [0.6708, 0.7376] & $11.36\times$ & PM1\_Moderate \\
+\midrule
+\textbf{All 28 Genes} & \textbf{5,403} & \textbf{866} & \textbf{18,371} & \textbf{0.8078} & \textbf{[0.7962, 0.8205]} & \textbf{26.12$\times$} & \textbf{PM1\_Strong} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig1_gene_auc_comparison.png}
+  \caption{Within-gene zero-leakage LOO ROC-AUC across the 10 pediatric DEE genes comparing 1D-local windows ($|i-j|\le 10$), pure long-range 3D contacts ($|i-j|\ge 15, d\le 12\,\text{\AA}$), and full 3D spheres.}
+  \label{fig:gene_auc}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{fig2_tavtigian_calibration.png}
+  \caption{ClinGen Tavtigian Bayesian calibration (empirical LR+ and 95\% CIs) for Long-Range 3D tiers across the 10-gene DEE cohort ($N=3,315$). Strong hotspots ($\text{LOR}\ge 1.30$: 431 P/LP vs.\ 3 B/LB) reach $\text{LR}+ = 29.19\times$ (PM1\_Strong).}
+  \label{fig:cal}
+\end{figure}
+
+\subsection{Orthogonality Beyond State-of-the-Art VEPs, Burial Depth, and Curated Domains}
+To test whether 3D spatial clustering merely recapitulates sequence predictors, protein core burial, or annotated functional domains, we fit multivariable L2-regularized logistic regressions with gene fixed effects controlling simultaneously for AlphaMissense, ESM1b, REVEL, CADD, pLDDT, 3D $C_\alpha$ contact burial depth (\texttt{CN10}, \texttt{CN14}), curated UniProt functional domains and transmembrane/pore regions, and 1D-local hotspots. Pure long-range 3D retained strong independent signal both in the 10-gene DEE cohort ($N=2,923$, LRT $\chi^2 = 14.51$, $p = 1.39\times 10^{-4}$, $\text{OR} = 2.07$ per SD; without burial/domain controls $\chi^2 = 23.55$, $p = 1.22\times 10^{-6}$, Figure~\ref{fig:ortho}) and across all 28 pan-pediatric genes ($N=5,740$, LRT $\chi^2 = 13.10$, $p = 2.96\times 10^{-4}$, $\text{OR} = 1.57$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig3_orthogonality_and_benchmarks.png}
+  \caption{(A) Standalone pooled Empirical-Bayes ROC-AUC benchmarks. (B) Likelihood-ratio test $\chi^2$ statistics confirming independent 3D spatial signal strictly above AlphaMissense, ESM1b, REVEL, CADD, pLDDT, 1D-local hotspots, and gene fixed effects.}
+  \label{fig:ortho}
+\end{figure}
+
+\subsection{Adversarial Hardening and Multi-Fold Live Wet-Lab MaveDB Replication}
+To rule out ClinVar ascertainment circularity and cross-gene overfitting, we executed five adversarial stress tests (Figure~\ref{fig:hardening}):
+\begin{enumerate}
+  \item \textbf{Strict Temporal Holdout (Train $\le 2022 \to$ Test $\ge 2023$, $N=1,288$)}: Building the 3D spatial map strictly on pre-2023 variants predicts newly evaluated 2023--2026 variants with LR-3D AUC $= 0.8431$ ($p = 5.36\times 10^{-84}$) and hotspot ($\text{LOR}\ge 0.80$) empirical $\text{LR}+ = 16.73\times$ (240 P/LP vs.\ 5 B/LB).
+  \item \textbf{Independent gnomAD Population Control Swap ($\text{AF}>5\times 10^{-5}$)}: Replacing ClinVar B/LB with 193 independent gnomAD population missense controls eliminates ClinVar benign bias and yields LR-3D AUC $= 0.8717$ ($p = 3.69\times 10^{-67}$) and hotspot $\text{LR}+ = 17.96\times$ (1,117 P/LP vs.\ 4 gnomAD controls).
+  \item \textbf{Leave-One-Gene-Out (LOGO) Calibration}: Holding out each gene in turn, $\text{LOR}\ge 0.80$ maintains empirical held-out $\text{LR}+ \ge 4.21\times$ on all 9 powered genes (range $4.21\times\text{--}114.14\times$, median $14.55\times$).
+  \item \textbf{Multi-Fold Live Wet-Lab MaveDB Replication ($>15,000$ Assayed Variants)}: Against live MaveDB functional assays spanning three unrelated protein folds (Table~\ref{tab:mavedb}), LR-3D strongly predicts biophysical loss of function in human \textit{KCNQ2} automated patch-clamp ($n=301$, $\rho = -0.316$, $p = 2.17\times 10^{-8}$; hotspot variants drop 10-fold to median $4.9\%$ vs.\ $49.1\%$ wild-type $K^+$ current, Mann-Whitney $p = 8.64\times 10^{-6}$), \textit{PTEN} lipid phosphatase activity ($n=7,260$, $\rho = -0.264$, $p = 1.17\times 10^{-115}$) and VAMP-seq cellular abundance ($n=5,083$, $\rho = -0.267$, $p = 1.01\times 10^{-83}$), and \textit{TP53} tri-assay saturation mutagenesis ($n=7,448$, $\rho = +0.569$, $p < 10^{-300}$, where higher assay scores denote greater loss of function). Notably, in both \textit{PTEN} and \textit{TP53}, pure long-range 3D contacts outperform Full-3D spheres. A smaller cardiac \textit{SCN5A} patch-clamp set ($n=32$) showed a consistent negative trend ($\rho = -0.286$, $p = 0.113$, underpowered).
+  \item \textbf{ClinVar 2+ Star Ceiling Audit ($n=315$)}: Standalone LR-3D remains strong (AUC $= 0.8638$, $p = 2.29\times 10^{-19}$), but AlphaMissense alone already reaches $0.9921$ on this small subset, yielding non-significant incremental LRT ($\chi^2 = 0.41$, $p = 0.52$).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Multi-fold live wet-lab replication on MaveDB experimental assays across unrelated protein folds.}
+\label{tab:mavedb}
+\small\resizebox{\linewidth}{!}{\begin{tabular}{llllrrr}
+\toprule
+\textbf{Gene} & \textbf{Protein Fold / Disease} & \textbf{MaveDB URN} & \textbf{Experimental Assay} & \textbf{$n$} & \textbf{LR-3D $\rho$} & \textbf{$p$-value} \\
+\midrule
+\textit{KCNQ2} & Voltage-gated $K^+$ channel (DEE7) & \texttt{00000664-a-1} & Automated patch-clamp ($+40$ mV) & 301 & $-0.316$ & $2.17\times 10^{-8}$ \\
+\textit{PTEN} & Lipid phosphatase (PHTS / Autism) & \texttt{00000054-a-1} & Lipid phosphatase activity DMS & 7,260 & $-0.264$ & $1.17\times 10^{-115}$ \\
+\textit{PTEN} & Lipid phosphatase (Abundance) & \texttt{00000102-0-1} & VAMP-seq cellular abundance & 5,083 & $-0.267$ & $1.01\times 10^{-83}$ \\
+\textit{TP53} & Transcription factor (Li-Fraumeni) & \texttt{00000068-0-1} & Tri-assay saturation LoF screen & 7,448 & $+0.569$ & $<10^{-300}$ \\
+\textit{SCN5A} & Cardiac $Na^+$ channel (Brugada/LQT3) & \texttt{00001233-a-1} & Automated patch-clamp (HEK293T) & 32 & $-0.286$ & $0.113$ (n.s.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig5_hardening_and_wetlab.png}
+  \caption{(A) Anti-circularity and generalization ROC-AUC stability across 2+ star variants, strict 2023--2026 temporal holdout, and independent gnomAD population controls. (B) Live MaveDB wet-lab validation in human \textit{KCNQ2} ($n=301$): LR-3D hotspot variants drop to median $4.9\%$ wild-type $K^+$ current vs.\ $49.1\%$ outside hotspots.}
+  \label{fig:hardening}
+\end{figure}
+
+\subsection{Zero-Shot Cross-Paralog Transfer, 3D GoF/LoF Separation, and Cryo-EM Interfaces}
+To address ultra-rare genes lacking ClinVar history, we tested \textbf{zero-shot cross-paralog 3D transfer}: hiding 100\% of a target gene's ClinVar labels and projecting 3D pathogenic hotspots strictly from aligned sister paralogs. All \textbf{8 of 8} tested genes were highly significant (Table~\ref{tab:paralog}), including \textbf{cross-organ brain-to-heart} (\textit{SCN5A} $\leftarrow$ \textit{SCN1A/2A/8A}, AUC $= 0.8445$) and \textbf{heart-to-brain} (\textit{KCNQ2} $\leftarrow$ \textit{KCNQ1}, AUC $= 0.8118$, $\text{LR}+ = 10.43\times$) transfer.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-shot cross-paralog 3D structural transfer (0\% target-gene ClinVar labels used).}
+\label{tab:paralog}
+\small\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+\textbf{Held-Out Target} & \textbf{Source Paralogs} & \textbf{Target P / B} & \textbf{Zero-Shot AUC} & \textbf{Hotspot LR+} & \textbf{$p$-value} \\
+\midrule
+\textit{GRIN2B} & \textit{GRIN2A} & 157 / 141 & \textbf{0.9273} & $198.62\times$ & $1.58\times 10^{-40}$ \\
+\textit{GRIN2A} & \textit{GRIN2B} & 113 / 180 & \textbf{0.9144} & $60.02\times$ & $8.82\times 10^{-39}$ \\
+\textit{SCN5A} (Heart) & \textit{SCN1A+SCN2A+SCN8A} (Brain) & 118 / 23 & \textbf{0.8445} & $4.01\times$ & $1.80\times 10^{-7}$ \\
+\textit{KCNQ2} (Brain) & \textit{KCNQ1} (Heart) & 392 / 25 & \textbf{0.8118} & $10.43\times$ & $1.53\times 10^{-7}$ \\
+\textit{SCN8A} & \textit{SCN1A+SCN2A+SCN5A} & 278 / 32 & 0.7656 & $2.57\times$ & $8.65\times 10^{-7}$ \\
+\textit{SCN1A} & \textit{SCN2A+SCN8A+SCN5A} & 1,021 / 59 & 0.7510 & $4.02\times$ & $8.44\times 10^{-11}$ \\
+\textit{KCNQ1} (Heart) & \textit{KCNQ2} (Brain) & 232 / 8 & 0.7489 & $3.62\times$ & $1.67\times 10^{-2}$ \\
+\textit{SCN2A} & \textit{SCN1A+SCN8A+SCN5A} & 409 / 29 & 0.7224 & $2.24\times$ & $6.22\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Next, using MaveDB \textit{KCNQ2} patch-clamp current density and voltage-activation $V_{1/2}$ assays, we classified 41 wet-lab Gain-of-Function (GoF) and 170 Loss-of-Function (LoF) variants. Strictly leave-one-residue-out 3D spatial clustering separated GoF from LoF with \textbf{Full-3D AUC $= 0.8123$ ($p = 5.53\times 10^{-10}$)} and \textbf{Long-Range 3D AUC $= 0.7562$ ($p = 3.47\times 10^{-7}$)}, confirming that therapeutic functional direction is spatially encoded in 3D micro-pockets. Finally, mapping ClinVar variants onto experimental 4-subunit human Cryo-EM homotetramers (\texttt{PDB:7CR0} for \textit{KCNQ2}; \texttt{PDB:6UZZ} for \textit{KCNQ1}) revealed that 64.5\% (176/273) of resolved \textit{KCNQ2} P/LP and 59.3\% (127/214) of \textit{KCNQ1} P/LP variants lie at inter-subunit interfaces ($\le 12\,\text{\AA}$), rescuing \textbf{97 ClinVar VUS} (24 \textit{KCNQ2}, 73 \textit{KCNQ1}) with trans-subunit pathogenic contacts missed by monomer LR-3D.
+
+\subsection{Pan-Pediatric VUS Prioritization Atlas}
+Scoring all 18,371 unresolved ClinVar missense VUS across 28 genes identifies \textbf{1,712 Tier-1 high-priority candidates} (\textbf{747 Tier 1A} cryptic LR-3D hotspots + \textbf{965 Tier 1B} full-3D hotspots; all $\text{pLDDT}\ge 70$, gnomAD $\text{AF}<10^{-5}$, and concordant AlphaMissense $\ge 0.564$, REVEL $\ge 0.70$, ESM1b $\le -7.5$) alongside \textbf{51 benign cold-spot candidates}. All programmatic integrity assertions verified zero self-leakage, exact zero-drift, and 100\% threshold compliance.
+
+\section{Limitations, Data Availability, and Clinical Disclaimer}
+3D-PM1 inherits AlphaFold structural confidence limits in intrinsically disordered regions (e.g., \textit{SYNGAP1}) and single-chain monomer blind spots for oligomeric complexes without Cryo-EM structures. In addition, ClinVar review-tier ceiling effects occur where existing VEPs already exceed 0.99 AUC.
+
+\textbf{Data and Code Availability:} All reproducible ingestion, calibration, adversarial hardening, and automated integrity-audit scripts, together with the 1,712-variant Tier-1 VUS atlas, foundation outreach shortlists, and the zero-install interactive Clinician Variant Explorer (\texttt{index.html}), are openly available under the MIT License at \url{https://github.com/hapybeing/3d-pm1-pediatric-atlas}.
+
+\textbf{Clinical Disclaimer:} All 3D-PM1 scores and prioritized VUS lists are strictly research-grade computational evidence intended to prioritize wet-lab functional assays and support ClinGen Variant Curation Expert Panels; they must never be used as standalone clinical diagnoses or treatment directives.
+
+\begin{thebibliography}{9}
+\bibitem{richards2015} Richards S, Aziz N, Bale S, et al. Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the ACMG and AMP. \textit{Genetics in Medicine}. 2015;17(5):405--424.
+\bibitem{tavtigian2018} Tavtigian SV, Greenblatt MS, Harrison SM, et al. Modeling the ACMG/AMP variant classification guidelines as a Bayesian classification framework. \textit{Genetics in Medicine}. 2018;20(9):1054--1060.
+\bibitem{cheng2023} Cheng J, Novati G, Pan J, et al. Accurate proteome-wide missense variant effect prediction with AlphaMissense. \textit{Science}. 2023;381(6664):eadg7492.
+\bibitem{vanoye2022} Vanoye CG, Desai RR, Ji Z, et al. High-throughput evaluation of epilepsy-associated \textit{KCNQ2} variants reveals functional and pharmacological heterogeneity. \textit{JCI Insight}. 2022;7(5):e156314 (MaveDB \texttt{urn:mavedb:00000664}).
+\end{thebibliography}
+
+\end{document}
