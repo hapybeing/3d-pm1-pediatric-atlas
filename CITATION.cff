@@ -1,9 +1,19 @@
 cff-version: 1.2.0
-message: "If you use 3D-PM1 or the Pan-Pediatric VUS Prioritization Atlas, please cite this repository."
 title: "3D-PM1: Calibrated Long-Range 3D Spatial Hotspots for Pan-Pediatric Variant Interpretation"
+message: "If you use 3D-PM1 or the Pan-Pediatric VUS Prioritization Atlas, please cite this repository."
+type: software
 authors:
-  - alias: "hapybeing"
-    affiliation: "Independent Researcher"
-date-released: 2026-12-30
-url: "https://github.com/hapybeing/3d-pm1-pediatric-atlas"
+  - name: "hapybeing"
+version: "1.1.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25804056"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25804056"
+    description: "Zenodo archive for release v1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25803986"
+    description: "Zenodo concept DOI (all versions)"
+repository-code: "https://github.com/hapybeing/3d-pm1-pediatric-atlas"
+url: "https://3d-pm1-pediatric-atlas-rho.vercel.app"
 license: MIT
