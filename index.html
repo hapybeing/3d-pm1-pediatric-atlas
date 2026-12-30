@@ -136,7 +136,7 @@
                 <th>Gene</th><th>Variant</th><th>Tier</th><th>pLDDT</th><th>LR-3D LOR</th><th>LR P/B</th><th>AM</th><th>REVEL</th>
               </tr>
             </thead>
-            <tbody id="tbody"><tr><td colspan="8" style="padding:20px;color:#94a3b8;">Loading 1,763 prioritized pediatric VUS...</td></tr></tbody>
+            <tbody id="tbody"></tbody>
           </table>
         </div>
         <div class="ecard" id="ecard">
@@ -279,6 +279,7 @@ function copyPkt() {
   setTimeout(() => document.getElementById('copied').textContent = '', 2000);
 }
 
+// Render Tab 2
 document.getElementById('paralogBody').innerHTML = PARALOGS.map(p => `
   <tr>
     <td>${p.family}</td>
@@ -292,15 +293,17 @@ document.getElementById('paralogBody').innerHTML = PARALOGS.map(p => `
   </tr>
 `).join('');
 
+
 (async () => {
   try {
     const shards = ['data/vus_p1.tsv','data/vus_p2.tsv','data/vus_p3.tsv','data/vus_p4.tsv'];
     const texts = await Promise.all(shards.map(u => fetch(u).then(r => { if (!r.ok) throw new Error('Failed to load ' + u); return r.text(); })));
-    const num = s => s === '' ? null : +s;
-    DATA = texts.join('\n').trim().split('\n').map(line => {
+    const num = s => (s === undefined || s === '') ? null : +s;
+    DATA = texts.join('\n').split(/\r?\n/).filter(line => line.trim() !== '' && line.includes('|')).map(line => {
       const [g, aa, rcv, t, pl, lr, s3, np, nb, dp, am, rv, es, af] = line.split('|');
       const [dc, dis] = GENE_META[g] || ['', ''];
-      return { g, dc, dis, aa: aa.startsWith('p.') ? aa : 'p.' + aa, rcv: rcv ? (rcv.startsWith('RCV') ? rcv : 'RCV' + rcv) : '', t, pl: num(pl), lr: num(lr), s3: num(s3), np: +np, nb: +nb, dp: num(dp), am: num(am), rv: num(rv), es: num(es), af: af || 'Absent' };
+      const safeAa = aa || '';
+      return { g, dc, dis, aa: safeAa.startsWith('p.') ? safeAa : 'p.' + safeAa, rcv: rcv ? (rcv.startsWith('RCV') ? rcv : 'RCV' + rcv) : '', t, pl: num(pl), lr: num(lr) ?? 0, s3: num(s3), np: +np, nb: +nb, dp: num(dp), am: num(am), rv: num(rv), es: num(es), af: af || 'Absent' };
     });
     filtered = DATA;
     renderTable();
@@ -308,6 +311,7 @@ document.getElementById('paralogBody').innerHTML = PARALOGS.map(p => `
     document.getElementById('tbody').innerHTML = '<tr><td colspan="8" style="color:#f87171;padding:24px;">Error loading variant atlas: ' + err.message + '</td></tr>';
   }
 })();
+
 </script>
 </body>
 </html>
